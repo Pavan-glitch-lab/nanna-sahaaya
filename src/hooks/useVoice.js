@@ -131,7 +131,10 @@ export function useVoice({ onResult, onError }) {
 
     let audioBlob;
     try {
-      const response = await fetch('/api/tts', {
+      const apiBase = import.meta.env.VITE_API_BASE_URL ? import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, '') : '';
+      const endpoint = apiBase ? `${apiBase}/api/tts` : '/api/tts';
+
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: text.trim() }),

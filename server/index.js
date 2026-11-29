@@ -19,12 +19,12 @@ const PORT = process.env.PORT || 3001;
 // ---------------------------------------------------------------------------
 app.use(express.json({ limit: '64kb' }));
 
-// Allow requests from the Vite dev server and any same-origin production setup.
-// In production, replace the origin list with your deployed domain.
+// Allow requests from the Vite dev server and deployed frontend.
 const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:4173', // vite preview
+  'https://nanna-sahaaya-frontend.onrender.com',
 ];
 
 app.use(
